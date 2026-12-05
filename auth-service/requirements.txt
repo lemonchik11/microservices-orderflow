@@ -1,0 +1,8 @@
+fastapi==0.139.0
+email-validator==2.2.0
+psycopg2-binary==2.9.12
+pwdlib[argon2]==0.2.1
+PyJWT[crypto]==2.10.1
+pydantic-settings==2.14.2
+SQLAlchemy==2.0.51
+uvicorn[standard]==0.51.0

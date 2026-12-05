@@ -1,0 +1,39 @@
+# Секреты и локальные конфиги
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Frontend (Node / Vite / React)
+node_modules/
+frontend/dist/
+frontend/build/
+.vite/
+*.local
+
+# IDE и редакторы
+.vscode/
+.cursor/
+.idea/
+*.swp
+*.swo
+
+# ОС и временные файлы
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,14 @@
+import httpx
+
+from .payment_schema import PaymentSchema
+
+
+class PaymentClient:
+    def __init__(self, base_url: str) -> None:
+        self.base_url = base_url
+
+    def create_payment(self, payload: PaymentSchema) -> dict:
+        json_data = payload.model_dump()
+        response = httpx.post(f'{self.base_url}/payments', json=json_data)
+        response.raise_for_status()
+        return response.json()

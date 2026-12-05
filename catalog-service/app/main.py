@@ -1,0 +1,51 @@
+from contextlib import asynccontextmanager
+from fastapi import FastAPI, Depends, HTTPException, status
+from sqlalchemy.orm import Session
+from sqlalchemy import select
+
+from app.database import engine, get_db
+from app.model import Base, Product
+from app.schema import ProductReadSchema, ProductCreateSchema
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
+
+
+@app.get('/products', response_model=list[ProductReadSchema])
+def get_products(
+    db: Session = Depends(get_db)
+):
+    query = select(Product).order_by(Product.name)
+    return list(db.scalars(query).all())
+
+
+@app.get('/products/{product_id}', response_model=ProductReadSchema)
+def get_product(
+    product_id: str,
+    db: Session = Depends(get_db)
+):
+    product = db.get(Product, product_id)
+    if product is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail='Товар не найден'
+        )
+    return product
+
+
+@app.post('/products', response_model=ProductReadSchema)
+def create_product(
+    payload: ProductCreateSchema,
+    db: Session = Depends(get_db)
+):
+    product = Product(**payload.model_dump())
+    db.add(product)
+    db.commit()
+    db.refresh(product)
+    return product
