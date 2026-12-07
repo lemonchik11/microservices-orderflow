@@ -9,7 +9,7 @@ class Base(DeclarativeBase):
     id: Mapped[str] = mapped_column(
         String,
         primary_key=True,
-        default=str(uuid4())
+        default=lambda: str(uuid4())
     )
 
 

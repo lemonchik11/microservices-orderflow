@@ -33,6 +33,6 @@ async def request_service(
             raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=f'{e.request.url}')
 
     if response.status_code >= 400:
-        _upstream_error()
+        _upstream_error(response)
 
     return response.json()
